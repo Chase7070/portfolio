@@ -1,0 +1,5 @@
+# Private team asset retained locally but not published
+projects/kitchen-assistant/images/profile-screen.png
+
+# macOS metadata
+.DS_Store
