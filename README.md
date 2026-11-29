@@ -1,6 +1,6 @@
 # Guang Liu — Software Development Portfolio
 
-Junior software developer with project experience across full-stack web applications, mobile development, REST APIs, application security, and data analysis. I enjoy connecting user-facing features with the services and data behind them.
+Junior software developer with project experience across full-stack web applications, mobile development, REST APIs, application security, and data analysis. My main ongoing personal project is **HomeTable**, a community meal-sharing application built with C# / ASP.NET Core, Next.js, and PostgreSQL.
 
 [GitHub](https://github.com/Chase7070) · [Email](mailto:chasetheskyline1001001@gmail.com)
 
@@ -8,10 +8,31 @@ Junior software developer with project experience across full-stack web applicat
 
 | Project | Focus | Core technologies | Explore |
 | --- | --- | --- | --- |
+| **HomeTable · Featured personal project** | Community meal sharing, bookings, and moderation | C#, ASP.NET Core, Next.js, PostgreSQL | [Project story](projects/hometable/README.md) · Source not yet public |
 | **Personal Sous Chef · Calotter** | Household food management and mobile integration | Flutter, Java, Spring Boot, PostgreSQL | [Project story](projects/kitchen-assistant/README.md) · [Code](https://github.com/Chase7070/PersonalSousChef) |
 | **Itinerarium · Journey Pin** | Travel maps, albums, and collaboration | TypeScript, Next.js, Express, MongoDB | [Project story](projects/journey-pin/README.md) · [Code](https://github.com/Chase7070/Itinerarium) |
 | **AI Image Generator** | Android API workflows and security hardening | Kotlin, Retrofit, OkHttp, Android Keystore | [Project story](projects/reverse-engineering/README.md) · [Code](https://github.com/Chase7070/compsci702-re-project-chase) |
 | **New York, in motion** | Citi Bike usage patterns and geographic analysis | Python, PySpark, pandas, Folium | [Project story](projects/citibike-analysis/README.md) · [Code](https://github.com/Chase7070/nyc-citibike-analysis) |
+
+## Featured personal project — HomeTable
+
+**Homemade meals. Neighbourhood warmth.** My most developed ongoing personal project connects local home cooks with neighbours looking for homemade food. It covers meal discovery, portion bookings, Host confirmation, local pickup, reviews, and moderation across Diner, Host, and Admin workspaces.
+
+**Personal project · Active development · Source repository not yet public**
+
+Current portfolio snapshot: **29 November 2026**.
+
+![HomeTable homepage with neighbourhood meal discovery and search](projects/hometable/images/08-home-desktop.png)
+
+**My role:** project owner and developer, responsible for product scope, full-stack implementation, business rules, and ongoing validation. I migrated the backend from Java / Spring Boot to **C# / ASP.NET Core**, retaining the Next.js frontend and PostgreSQL schema, with Java available as a rollback option.
+
+- **A complete local workflow:** publish meals, discover nearby options, request portions, confirm bookings, and manage reviews and disputes.
+- **Business rules behind the interface:** transactional inventory updates, ownership-based access, and booking-state-dependent pickup-address privacy.
+- **Recorded local validation:** .NET regression suites and browser acceptance across the three user workspaces, with migration and rollback evidence.
+
+*Screenshots were captured from the .NET test environment using demo identities and data. They do not represent live users or operating metrics. This is a local-first, pickup-first MVP under active development, not a production service.*
+
+[Explore HomeTable: product, screenshots, architecture, and validation](projects/hometable/README.md)
 
 ## Personal Sous Chef · Calotter
 
@@ -70,10 +91,10 @@ Junior software developer with project experience across full-stack web applicat
 
 | Area | Technologies represented in these projects |
 | --- | --- |
-| Languages | TypeScript, Java, Kotlin, Dart, Python, SQL |
+| Languages | C#, TypeScript, Java, Kotlin, Dart, Python, SQL |
 | Web and mobile | Next.js, React, Tailwind CSS, Flutter, Android SDK |
-| Backend and storage | Spring Boot, Express, REST APIs, PostgreSQL, MongoDB |
+| Backend and storage | ASP.NET Core, Npgsql, Spring Boot, Express, REST APIs, PostgreSQL, MongoDB |
 | Data analysis | PySpark, pandas, Matplotlib, Folium, scikit-learn |
-| Engineering | Git, code review, Jest/Supertest, Docker Compose, Gradle, Maven |
+| Engineering | Git, code review, Playwright, Jest/Supertest, Docker Compose, Gradle, Maven |
 
-Each project page separates my contribution from the wider application scope and links to its source repository for setup, provenance, and validation details. Screenshots and charts are copied from those repositories so this portfolio can be browsed on its own.
+Each project page explains my contribution, application scope, and validation status. The four public projects link to their source repositories; HomeTable is presented through a case study and screenshots while its source remains private. Images are stored in this portfolio so it can be browsed on its own.
