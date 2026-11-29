@@ -9,6 +9,7 @@ Junior software developer with project experience across full-stack web applicat
 | Project | Focus | Core technologies | Explore |
 | --- | --- | --- | --- |
 | **HomeTable · Featured personal project** | Community meal sharing, bookings, and moderation | C#, ASP.NET Core, Next.js, PostgreSQL | [Project story](projects/hometable/README.md) · Source not yet public |
+| **Bilingual Subtitle Tools · Personal project series** | English listening, live subtitles, and learning notes on Mac and iPhone | Swift, SwiftUI, Apple Speech, Apple Translation | [Project story](projects/bilingual-subtitle-tools/README.md) · Both repositories private |
 | **Personal Sous Chef · Calotter** | Household food management and mobile integration | Flutter, Java, Spring Boot, PostgreSQL | [Project story](projects/kitchen-assistant/README.md) · [Code](https://github.com/Chase7070/PersonalSousChef) |
 | **Itinerarium · Journey Pin** | Travel maps, albums, and collaboration | TypeScript, Next.js, Express, MongoDB | [Project story](projects/journey-pin/README.md) · [Code](https://github.com/Chase7070/Itinerarium) |
 | **AI Image Generator** | Android API workflows and security hardening | Kotlin, Retrofit, OkHttp, Android Keystore | [Project story](projects/reverse-engineering/README.md) · [Code](https://github.com/Chase7070/compsci702-re-project-chase) |
@@ -33,6 +34,22 @@ Current portfolio snapshot: **29 November 2026**.
 *Screenshots were captured from the .NET test environment using demo identities and data. They do not represent live users or operating metrics. This is a local-first, pickup-first MVP under active development, not a production service.*
 
 [Explore HomeTable: product, screenshots, architecture, and validation](projects/hometable/README.md)
+
+## Bilingual Subtitle Tools — macOS & iOS
+
+**From spoken English to bilingual subtitles and reusable learning notes.** Two related personal applications explore the same listening need through different native interfaces: a Mac desktop tool for system audio, subtitle overlays, and Markdown notes, and an iPhone companion for microphone-based listening and local subtitle history.
+
+**Personal project series · Active development · Both source repositories are private and not publicly available**
+
+**My role:** sole project owner and developer, responsible for the native interfaces, audio and speech integration, asynchronous subtitle handling, and local persistence. The apps use Apple speech recognition and translation frameworks; they are separate platform-specific implementations, not one shared cross-platform codebase.
+
+- **macOS — VoiceSubtitleMVP:** system-audio or microphone input, a bilingual overlay, menu-bar controls, sentence bookmarks, and Markdown session export.
+- **iPhone — CinemaSubtitle:** microphone-based English recognition and Chinese translation, adjustable display settings, and locally saved listening history. Lock-screen subtitle support is implemented, with end-to-end device validation still pending.
+- **Engineering focus:** handling revised transcripts, preventing stale translations, and keeping live display, history, and saved text consistent.
+
+*Screenshots will be added in a future update. Real audio behaviour and platform-specific limitations are described in the project story.*
+
+[Explore the series: macOS and iPhone applications](projects/bilingual-subtitle-tools/README.md)
 
 ## Personal Sous Chef · Calotter
 
@@ -91,10 +108,11 @@ Current portfolio snapshot: **29 November 2026**.
 
 | Area | Technologies represented in these projects |
 | --- | --- |
-| Languages | C#, TypeScript, Java, Kotlin, Dart, Python, SQL |
-| Web and mobile | Next.js, React, Tailwind CSS, Flutter, Android SDK |
+| Languages | C#, TypeScript, Java, Kotlin, Swift, Dart, Python, SQL |
+| Web, mobile, and desktop | Next.js, React, Tailwind CSS, Flutter, Android SDK, SwiftUI, AppKit |
+| Audio and language | Core Audio, AVFoundation, Apple Speech, Apple Translation |
 | Backend and storage | ASP.NET Core, Npgsql, Spring Boot, Express, REST APIs, PostgreSQL, MongoDB |
 | Data analysis | PySpark, pandas, Matplotlib, Folium, scikit-learn |
 | Engineering | Git, code review, Playwright, Jest/Supertest, Docker Compose, Gradle, Maven |
 
-Each project page explains my contribution, application scope, and validation status. The four public projects link to their source repositories; HomeTable is presented through a case study and screenshots while its source remains private. Images are stored in this portfolio so it can be browsed on its own.
+Each project page explains my contribution, application scope, and validation status. The four public projects link to their source repositories. HomeTable and both Bilingual Subtitle Tools repositories remain private; their case studies describe the work without publishing source code. Available images are stored in this portfolio so it can be browsed on its own.
