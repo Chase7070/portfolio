@@ -1,48 +1,71 @@
-# COMPSCI 702 — Android Reverse Engineering and Security
+# AI Image Generator — Android App & Security Hardening
 
-## Project Overview
+**A Kotlin client that turns text prompts into images, with a hardened release workflow.**
 
-This University of Auckland COMPSCI 702 project combines Android application development with reverse-engineering and application-security work. From the Build phase onward, I independently developed the Kotlin Android client that communicates directly with a course server through an authentication and image-generation flow, together with its build, security, and fortification documentation.
+[Portfolio](../../README.md) · [GitHub repository](https://github.com/Chase7070/compsci702-re-project-chase) · [Technical documentation](https://github.com/Chase7070/compsci702-re-project-chase#readme)
 
-The portfolio description is intentionally high level. It does not disclose tokens, secrets, private source code, or unverified security results.
+This COMPSCI 702 project combines Android development, API integration, and security engineering. The app authenticates with an external course AI service, submits a prompt, previews the result, and saves images to the device gallery.
 
-## Key Features
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="images/car-generation.jpg" width="280" alt="Android app showing a vehicle generated from a text prompt"><br><strong>Vehicle image generation</strong></td>
+    <td align="center" valign="top"><img src="images/cat-generation.jpg" width="280" alt="Android app showing a generated cat image"><br><strong>Animal image generation</strong></td>
+  </tr>
+</table>
 
-- Android interface for submitting an image-generation prompt
-- Authentication and image-generation API requests
-- Image preview and saving to the device gallery
-- Documented debug and release build workflows
-- Release hardening through code and resource shrinking
-- Security documentation covering current controls and planned improvements
+*Development screenshots from the source repository, showing prompt entry, image preview, and Generate/Save controls.*
 
-## Tech Stack
+## My contribution
 
-- Kotlin and Android SDK
-- Gradle Kotlin DSL
-- Retrofit and OkHttp for HTTP communication
-- Gson for JSON handling
-- Kotlin coroutines
-- R8/ProGuard and Android resource shrinking
-- Git and GitHub documentation workflows
+From the Build phase onward, I independently implemented the Kotlin Android client and its documented build and security work:
 
-## My Contributions
+- Built authentication, prompt submission, image preview, and gallery saving.
+- Implemented validation, loading feedback, cancellation, and error handling.
+- Structured the app into UI/ViewModel, use-case, repository, and networking layers.
+- Implemented release obfuscation, credential handling, network protection, and runtime checks.
+- Documented architecture, build behaviour, and security tradeoffs.
 
-- Independently designed and implemented the Android application from the Build phase onward.
-- Built the prompt-to-result workflow, including authentication, image-generation requests, UI state handling, image preview, and gallery saving.
-- Structured the client into network, repository, domain, and UI/ViewModel layers.
-- Configured debug and release builds and implemented the repository’s R8/ProGuard and resource-shrinking work.
-- Wrote the setup, build, repository-structure, secret-handling, and security-fortification documentation.
+This contribution scope covers the client represented in the repository, not unrelated course-team deliverables or the external AI model and backend.
 
-This ownership statement applies to the Build phase and subsequent work represented in this repository; it does not attribute unrelated team deliverables to me.
+## From prompt to saved image
 
-## Screenshots
+```text
+Activity + ViewBinding → ViewModel + StateFlow → Use case → Repository
+                                                              ↓
+                                                       Retrofit / OkHttp
+                                                              ↓
+                                                        Course AI API
 
-The private repository does not currently contain a suitable application screenshot. No synthetic screenshot has been added.
+Validated image URL → Coil preview / MediaStore gallery save
+```
 
-## Technical Highlights
+The client obtains a signature through `/auth`, then submits it with the prompt to `/generate_image`. Returned image paths are normalized and validated. Authentication, generation, and image-loading failures produce distinct feedback.
 
-- The client separates network models, API interfaces, repository logic, domain behaviour, and UI/ViewModel code.
-- Retrofit defines the `/auth` and `/generate_image` calls, while networking configuration and interceptors handle client communication concerns.
-- The release configuration uses R8/ProGuard and resource shrinking, with release logging reduced; additional network and integrity protections are documented as planned rather than presented as completed.
+Coroutines handle asynchronous work and cancellation; StateFlow exposes loading, success, and error states. API requests, Coil previews, and gallery downloads share a configured OkHttp client so image saving follows the same network policy.
+
+## Security engineering
+
+| Concern | Implemented controls |
+| --- | --- |
+| Static analysis | R8/ProGuard, resource shrinking, StringFog string obfuscation |
+| Bootstrap credentials | Build-time AES-GCM encryption and generated fragments, with derivation tied to app and signing information |
+| Network access | HTTPS, release certificate pinning, host allowlisting, image URL and content-type validation |
+| Storage and logging | Keystore-backed encrypted preferences, disabled backup, redacted credential-bearing DTOs, debug-only OkHttp logging |
+| Runtime integrity | Signing verification and debugger/hooking checks guarding sensitive operations |
+
+Release protection is balanced with correctness: Gson keep rules preserve response parsing, and development builds allow proxy debugging while release builds enforce network and integrity policies. Session upgrade and refresh behaviour depend on service support, with a bootstrap fallback where needed.
+
+**Security boundary:** these controls increase reverse-engineering effort. They cannot make reusable client-side credentials impossible to recover, because the app still needs plaintext material at runtime.
+
+## Technology and environment
+
+- **UI:** Kotlin, XML layouts, ViewBinding, Material Components.
+- **State and networking:** ViewModel, StateFlow, coroutines, Retrofit, OkHttp, Gson.
+- **Images:** Coil and Android MediaStore.
+- **Build:** Kotlin 1.9.24, Gradle Kotlin DSL, JVM target 17; Android minimum API 24 and compile/target API 34.
+
+Generation requires valid credentials and availability of the external course service. The repository contains the Android client, not a hosted generation service or model. See the [source README](https://github.com/Chase7070/compsci702-re-project-chase#readme) for implementation details.
+
+**Image source:** `docs/images/car-generation.jpg` and `docs/images/cat-generation.jpg` in the public repository, copied here without alteration.
 
 [Back to portfolio](../../README.md)
