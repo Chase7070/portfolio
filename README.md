@@ -10,7 +10,7 @@ Junior software developer with project experience across full-stack web applicat
 | --- | --- | --- | --- |
 | **HomeTable · Featured personal project** | Community meal sharing, bookings, and moderation | C#, ASP.NET Core, Next.js, PostgreSQL | [Project story](projects/hometable/README.md) · Source not yet public |
 | **Bilingual Subtitle Tools · Personal project series** | English listening, live subtitles, and learning notes on Mac and iPhone | Swift, SwiftUI, Apple Speech, Apple Translation | [Project story](projects/bilingual-subtitle-tools/README.md) · Both repositories private |
-| **Personal Sous Chef · Calotter** | Household food management and mobile integration | Flutter, Java, Spring Boot, PostgreSQL | [Project story](projects/kitchen-assistant/README.md) · [Code](https://github.com/Chase7070/PersonalSousChef) |
+| **Personal Sous Chef · Calotter** | Photo-based ingredient recognition, guided cooking, and calorie tracking | Flutter, Java, Spring Boot, PostgreSQL | [Project story](projects/kitchen-assistant/README.md) · [Code](https://github.com/Chase7070/PersonalSousChef) |
 | **Itinerarium · Journey Pin** | Travel maps, albums, and collaboration | TypeScript, Next.js, Express, MongoDB | [Project story](projects/journey-pin/README.md) · [Code](https://github.com/Chase7070/Itinerarium) |
 | **AI Image Generator** | Android API workflows and security hardening | Kotlin, Retrofit, OkHttp, Android Keystore | [Project story](projects/reverse-engineering/README.md) · [Code](https://github.com/Chase7070/compsci702-re-project-chase) |
 | **New York, in motion** | Citi Bike usage patterns and geographic analysis | Python, PySpark, pandas, Folium | [Project story](projects/citibike-analysis/README.md) · [Code](https://github.com/Chase7070/nyc-citibike-analysis) |
@@ -53,15 +53,19 @@ Current portfolio snapshot: **29 November 2026**.
 
 ## Personal Sous Chef · Calotter
 
-**A shared kitchen, from inventory to cooking and nutrition.** A Flutter application backed by modular Spring Boot services, connecting household food inventory, AI-assisted recipe planning, guided cooking, and nutrition records.
+**From a food photo to meal planning and calorie tracking.** A Flutter and Spring Boot kitchen assistant connecting ingredient recognition, shared household inventory, AI-assisted recipes, hands-free cooking controls, and calorie and macronutrient tracking.
 
 <p align="center">
   <img src="projects/kitchen-assistant/images/app-overview.png" width="520" alt="Calotter screens showing nutrition, recipes, profile, inventory, cooking instructions, and ingredient scanning">
 </p>
 
-**My role:** software intern in a cross-functional team, contributing to feature integration, debugging, user-flow checks, and pull-request reviews.
+**My role:** software intern contributing across Flutter interaction design and Spring Boot backend development. I **designed and implemented the initial interactive Otter floating navigation**, including its expandable menu and tooltip bubbles, establishing the foundation for navigation across the app. My work also covered the passport-style profile UI, backend foundation and household/inventory APIs, voice coordination, independent cooking timers, and gesture-interaction stability. Recipe-generation and nutrition features were developed collaboratively, including work by teammates.
 
-*Original internship-report screenshots. The public continuation is a development baseline; build and end-to-end validation of this cleaned copy remain pending.*
+- **Two photo-recognition modes:** on-device YOLO TFLite inference and cloud-based Gemini image analysis, followed by user review before saving ingredients.
+- **Cook with what is available:** recipe context draws on kitchen inventory, expiry status, available utensils, and dietary inputs; voice/gesture controls and independent dish/step timers support cooking.
+- **Track food use and intake:** inventory deductions and leftover records connect cooking with calorie and macronutrient estimates and daily summaries.
+
+*Original internship-report screenshots. Build and end-to-end validation of the cleaned copy remain pending; cloud features require credentials, and nutrition values are estimates rather than measured results.*
 
 [Explore the project](projects/kitchen-assistant/README.md) · [GitHub repository](https://github.com/Chase7070/PersonalSousChef)
 
